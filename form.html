@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Photo Request Form</title>
+  <link rel="stylesheet" href="form.css" />
+  <script type="text/javascript" src="form.js" defer></script>
+</head>
+<body>
+  <!-- Background overlay for contrast -->
+  <div class="background-overlay"></div>
+
+  <div class="wrapper">
+    <h1>Write Me</h1>
+
+    <p id="error-message"></p>
+
+    <div class="button-grid">
+      <button type="button" data-form="senior">Senior</button>
+      <button type="button" data-form="family">Family</button>
+      <button type="button" data-form="couple">Couple</button>
+      <button type="button" data-form="personal">Personal</button>
+    </div>
+
+    <!-- Senior Form -->
+    <form id="senior-form" class="category-form hidden" action="connect.php" method="post" onsubmit="return confirm('Are you sure you want to submit this form?');">
+      <h2>Senior Form</h2>
+  
+      <h3>Senior's Information</h3>
+      <input type="text" name="seniorname" placeholder="Senior's Full Name" />
+      <input type="email" name="senioremail" placeholder="Senior's Email (Optional)" />
+      <input type="text" name="shighschool" placeholder="High School" />
+      <input type="text" name="sgradyear" placeholder="Graduation Year" />
+      <input type="text" name="seniorinsta" placeholder="Senior's Instagram (Optional)" />
+
+      <h3>Booking Contact</h3>
+      <input type="text" name="sparentname" placeholder="Full Name of Person Booking" />
+      <input type="text" name="srelation" placeholder="Relationship to Senior (Parent, Grandparent, Sibling, etc.)" />
+      <input type="number" name="sparentphone" placeholder="Phone number of Person Booking" />
+      <input type="email" name="sparentemail" placeholder= "Email of Person Booking" />
+      <input type="text" name="sparentinsta" placeholder="Facebook/Instagram of Person Booking (Optional)" />
+
+      <h3>Session Details</h3>
+      <label for="sdatestart">Preferred Date Range:</label>
+      <input type="date" name="sdatestart" id="sdatestart" />
+      <span>to</span>
+      <input type="date" name="sdateend" id="sdateend" />
+
+      <input type="text" name="slocation" placeholder="Preferred Location(s)" />
+
+      <label for="snote">Any Special Requests or Notes:</label>
+      <textarea name="snote" id="snote" rows="5" placeholder="Tell me more..."></textarea>
+
+      <button type="submit">Submit Senior</button>
+    </form>
+
+    <!-- Family Form -->
+    <form id="family-form" class="category-form hidden" action="connect.php" method="post">
+      <h2>Family Form</h2>
+
+      <h3>Family Information</h3>
+
+      <input type="text" name="fcontact" placeholder="Full name of Contact" />
+      <input type="text" name="frelation" placeholder="Relationship to Family (Parent, Grandparent, Sibling, etc.)" />
+      <input type="number" name="fparentphone" placeholder="Phone number of Person Booking" />
+      <input type="email" name="fparentemail" placeholder= "Email of Person Booking" />
+    
+      <h3>Family Session Details</h3>
+        <input type="number" name="fmembercount" placeholder="Number of People in Session" />
+        <input type="text" name="fmembernames" placeholder="Names of Family Members (Optional)" />
+        <input type="text" name="fpets" placeholder="Are pets included? (If yes, type which)" />
+
+        <label for="fdatestart">Preferred Date Range:</label>
+        <input type="date" name="fdatestart" id="fdatestart" />
+        <span>to</span>
+        <input type="date" name="fdateend" id="fdateend" />
+
+        <input type="text" name="flocation" placeholder="Preferred Location(s)" />
+        <input type="text" name="fstyle" placeholder="Style Preference (Casual, Formal, Candid, etc.)" />
+
+        <textarea name="fshots" rows="3" placeholder="Must-have shots? (e.g., grandparents with kids)" ></textarea>
+        <textarea name="fnotes" rows="5" placeholder="Any special needs, requests, or other notes"></textarea>
+
+      <button type="submit">Submit Family</button>
+</form>
+    </form>
+
+    <!-- couple Form -->
+    <form id="couple-form" class="category-form hidden" action="connect.php" method="post">
+      <h2>Couple Form</h2>
+      <h3>Couple's Information</h3>
+      <input type="text" name="cpartner1" placeholder="Partner 1 Full Name" required />
+      <input type="text" name="cpartner2" placeholder="Partner 2 Full Name" required />
+      <input type="text" name="ccontact" placeholder="Contact Full Name" required />
+      <input type="email" name="cemail" placeholder="Contact Email" required />
+      <input type="tel" name="cphone" placeholder="Contact Phone Number" />
+
+      <h3>Session Details</h3>
+      <label for="cdatestart">Preferred Date Range:</label>
+      <input type="date" name="cdatestart" id="edatestart" />
+      <span>to</span>
+      <input type="date" name="cdateend" id="edateend" />
+
+      <input type="text" name="clocation" placeholder="Preferred Location(s)" />
+      <input type="text" name="cstyle" placeholder="Style Preference (Romantic, Candid, Editorial, etc.)" />
+      <input type="text" name="coutfits" placeholder="Outfit/Wardrobe Plans" />
+
+      <h3>Personal Touches</h3>
+      <textarea name="clovestory" rows="3" placeholder="Is there a special location meaningful to your love story?"></textarea>
+      <textarea name="cusage" rows="2" placeholder="Will these photos be used for Save the Dates, Website, etc.?" ></textarea>
+      <textarea name="cshots" rows="3" placeholder="Must-have shots or poses?" ></textarea>
+
+      <h3>Special Requests</h3>
+      <input type="text" name="eprops" placeholder="Props you'd like to include (Pets, Champagne, Flowers...)" />
+      <textarea name="enotes" rows="4" placeholder="Any additional notes, requests, or considerations?"></textarea>
+
+      <button type="submit">Submit couple</button>
+    </form>
+
+    <!-- Personal Form -->
+    <form id="personal-form" class="category-form hidden" action="connect.php" method="post">
+      <h2>Personal Form</h2>
+      <h3>Client Information</h3>
+      <input type="text" name="pfullname" placeholder="Full Name" required />
+      <input type="tel" name="pphone" placeholder="Phone Number" required />
+      <input type="email" name="pemail" placeholder="Email Address" required />
+      <input type="text" name="pinsta" placeholder="Instagram/Facebook (Optional)" />
+
+      <h3>Session Details</h3>
+      <label for="pdatestart">Preferred Date Range:</label>
+      <input type="date" name="pdatestart" id="pdatestart" />
+      <span>to</span>
+      <input type="date" name="pdateend" id="pdateend" />
+
+      <input type="text" name="plocation" placeholder="Preferred Location(s)" />
+      <input type="text" name="psessiontype" placeholder="Type of Session (Headshot, Portrait, Branding, etc.)" />
+      <input type="text" name="pstyle" placeholder="Style Preference (Casual, Professional, Artistic...)" />
+      <input type="text" name="poutfits" placeholder="Outfit/Wardrobe Plans" />
+
+      <h3>Creative Direction</h3>
+      <textarea name="pgoals" rows="3" placeholder="What are your goals for this session?"></textarea>
+      <textarea name="pmusthaves" rows="3" placeholder="Any must-have shots or poses?"></textarea>
+      <input type="text" name="pprops" placeholder="Props you'd like to include (Optional)" />
+
+      <h3>Special Requests</h3>
+      <textarea name="pnotes" rows="4" placeholder="Any accessibility needs or other notes?"></textarea>
+ 
+ 
+      <button type="submit">Submit Personal Session</button>
+    </form>
+
+    <p>Return to <a href="homepage.html">Homepage</a></p>
+  </div>
+</body>
+</html>
